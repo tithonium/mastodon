@@ -214,7 +214,7 @@ export const ComposeButton: React.FC<{
           onClick={handleComposerOpen}
           {...floatingButtonProps}
         >
-          <FormattedMessage id='tabs_bar.publish' defaultMessage='New Post' />
+          <FormattedMessage id='tabs_bar.publish' defaultMessage='New Toot' />
         </FloatingActionButton>
       );
     }

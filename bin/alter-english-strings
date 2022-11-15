@@ -1,0 +1,43 @@
+#!/usr/bin/ruby
+
+require 'json'
+require 'yaml'
+
+Dir.chdir("#{__dir__}/..")
+
+files = Dir.glob('**/*').grep(/(\/|\.)en\./)
+
+puts files.inspect
+
+def translate(hash)
+  hash.transform_values do |val|
+    case val
+    when String
+      val.gsub(/([Uu])ser\b/) { ($1 == 'U' ? 'O' : 'o') + 'perator' }
+         .gsub(/([Pp])ost/) { ($1 == 'P' ? 'T' : 't') + 'oot' }
+         .gsub(/([Bb])oost/) { ($1 == 'B' ? 'B' : 'b') + 'oop' }
+         .gsub(/([Qq])uoted/) { ($1 == 'Q' ? 'Q' : 'q') + 'uooted' }
+         .gsub(/([Qq])uote/) { ($1 == 'Q' ? 'Q' : 'q') + 'uoot' }
+    when Hash
+      translate(val)
+    else
+      val
+    end
+  end
+end
+
+files.each do |fn|
+  puts fn
+  case fn
+  when /\.ya?ml$/
+    data = YAML.load(IO.read(fn))
+    data = translate(data)
+    IO.write(fn, YAML.dump(data, line_width: 999_999))
+  when /\.json$/
+    data = JSON.load(IO.read(fn))
+    data = translate(data)
+    IO.write(fn, JSON.pretty_generate(data))
+  else
+    warn "Can't process #{fn.inspect}!"
+  end
+end
