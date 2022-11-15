@@ -71,7 +71,7 @@ export const ComposeHints = (props: React.ComponentPropsWithRef<'div'>) => {
       <ComposerError key='empty'>
         <FormattedMessage
           id='compose.hints.empty'
-          defaultMessage="Post can't be blank"
+          defaultMessage="Toot can't be blank"
         />
       </ComposerError>,
     );
@@ -82,7 +82,7 @@ export const ComposeHints = (props: React.ComponentPropsWithRef<'div'>) => {
       <ComposerError key='too-long'>
         <FormattedMessage
           id='compose.hints.too-long'
-          defaultMessage='Post exceeds character maximum'
+          defaultMessage='Toot exceeds character maximum'
         />
       </ComposerError>,
     );
@@ -93,7 +93,7 @@ export const ComposeHints = (props: React.ComponentPropsWithRef<'div'>) => {
       defaultWrapper(
         <FormattedMessage
           id='compose.hints.followers-reply'
-          defaultMessage="You're replying to a followers-only post. People not following {user} might see your reply without the context of what you’re replying to."
+          defaultMessage="You're replying to a followers-only toot. People not following {user} might see your reply without the context of what you’re replying to."
           values={{ user: `@${replyFollowersHandle}` }}
         />,
         'followers-reply',
@@ -205,7 +205,7 @@ const LanguageHint: React.FC<{ guess: string; onDismiss: () => void }> = ({
     >
       <FormattedMessage
         id='compose.hints.language'
-        defaultMessage='Change this post’s language to {language}?'
+        defaultMessage='Change this toot’s language to {language}?'
         values={{ language }}
       />
     </Callout>

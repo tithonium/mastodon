@@ -30,7 +30,7 @@ const Compose: React.FC<{ multiColumn: boolean }> = ({ multiColumn }) => {
 
   const title = intl.formatMessage({
     id: 'tabs_bar.publish',
-    defaultMessage: 'New Post',
+    defaultMessage: 'New Toot',
   });
 
   return (
