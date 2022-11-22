@@ -835,7 +835,7 @@
   "footer.source_code": "Source Code",
   "footer.status": "Status",
   "footer.terms_of_service": "Terms of service",
-  "footer.terms_of_service_short": "Terms",
+  "footer.dmca_policy": "DMCA policy",
   "form_error.blank": "Field cannot be blank.",
   "form_field.optional": "(optional)",
   "hashtag.browse": "Browse posts in #{hashtag}",
