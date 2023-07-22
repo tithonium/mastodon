@@ -156,7 +156,7 @@ export const selectComposePoll = createAppSelector(
   (rawPoll, rawConfig) => {
     const config = {
       maxOptions: rawConfig?.max_options ?? 4,
-      maxCharacters: rawConfig?.max_characters_per_option ?? 50,
+      maxCharacters: rawConfig?.max_characters_per_option ?? 75,
       minExpiration: rawConfig?.min_expiration ?? 5 * MINUTE,
       maxExpiration: rawConfig?.max_expiration ?? 30 * DAY,
     };
